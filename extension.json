@@ -1,0 +1,94 @@
+{
+	"manifest_version": 2,
+	"name": "Onboarding",
+	"descriptionmsg": "onboarding-desc",
+	"author": ["[https://obby.wiki The Obby Wiki]"],
+	"version": "0.0.0",
+	"license-name": "MIT",
+	"url": "https://github.com/obbywiki/mediawiki-extensions-Onboarding",
+
+	"type": "other",
+
+	"requires": {
+		"MediaWiki": ">=1.46.0"
+	},
+
+	"suggests": {
+		"extensions": {
+			"NewAuth": "*",
+			"IntegratedProfiles": "*",
+			"VisualEditor": "*",
+			"ObbyWikiArticleFlowVue": "*"
+		}
+	},
+
+	"AutoloadNamespaces": {
+		"MediaWiki\\Extension\\Onboarding\\": "src/"
+	},
+
+	"HookHandlers": {
+		"OnboardingHooks": {
+			"class": "MediaWiki\\Extension\\Onboarding\\Hooks",
+			"services": [
+				"MainConfig"
+			]
+		}
+	},
+
+	"Hooks": {
+		"BeforePageDisplay": "OnboardingHooks",
+		"ResourceLoaderGetConfigVars": "OnboardingHooks"
+	},
+
+	"MessagesDirs": {
+		"Onboarding": [
+			"i18n"
+		]
+	},
+
+	"ResourceFileModulePaths": {
+		"localBasePath": "",
+		"remoteExtPath": "Onboarding"
+	},
+
+	"ResourceModules": {
+		"ext.Onboarding.styles": {
+			"styles": [
+				"resources/onboarding/css/header.css"
+			],
+			"targets": ["desktop", "mobile"]
+		},
+		"ext.Onboarding.interface": {
+			"templates": {
+				"Panel.mustache": "templates/Panel.mustache"
+			},
+			"targets": ["desktop", "mobile"]
+		},
+		"ext.Onboarding.app": {
+			"scripts": [
+				"resources/dist/onboarding-app.js",
+				"resources/onboarding/bootstrap.js"
+			],
+			"dependencies": [
+				"ext.Onboarding.styles",
+				"ext.Onboarding.interface",
+				"vue",
+				"mediawiki.util",
+				"mediawiki.template",
+				"mediawiki.jqueryMsg"
+			],
+			"messages": [
+				"onboarding-panel-title",
+				"onboarding-progress"
+			],
+			"targets": ["desktop", "mobile"]
+		}
+	},
+
+	"config": {
+		"OnboardingEnabled": {
+			"value": false,
+			"description": "Whether or not the onboarding process is enabled for all users."
+		}
+	}
+}

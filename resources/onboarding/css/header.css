@@ -1,0 +1,56 @@
+.onboarding-donut {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2rem;
+	height: 2rem;
+	flex-shrink: 0;
+}
+
+.onboarding-donut__ring {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.onboarding-donut__label {
+	position: relative;
+	z-index: 1;
+	color: currentcolor;
+	font-size: 0.5625rem;
+	font-weight: 700;
+	font-family: var( --font-family-base );
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	-webkit-font-smoothing: antialiased;
+}
+
+.onboarding-donut__track {
+	stroke: var( --border-color-subtle );
+}
+
+.onboarding-donut__arc {
+	stroke: var( --color-progressive );
+}
+
+.onboarding-panel {
+	padding: var( --space-sm ) var( --space-md );
+}
+
+.onboarding-panel__title {
+	margin: 0 0 var( --space-xs );
+	font-size: var( --font-size-medium );
+	font-weight: 600;
+	color: var( --color-base );
+}
+
+.onboarding-panel__progress {
+	margin: 0;
+	font-size: var( --font-size-small );
+	color: var( --color-subtle );
+}

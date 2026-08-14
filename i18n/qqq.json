@@ -1,0 +1,8 @@
+{
+	"@metadata": {
+		"authors": ["Wolfite"]
+	},
+	"onboarding-desc": "Description of the Onboarding extension itself to be displayed on Special:Version.",
+	"onboarding-panel-title": "Title shown in the onboarding panel.",
+	"onboarding-progress": "Progress summary in the onboarding panel. Parameters:\n* $1 = Number of completed steps\n* $2 = Total number of steps"
+}

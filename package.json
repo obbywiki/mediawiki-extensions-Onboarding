@@ -1,0 +1,24 @@
+{
+	"name": "mediawiki-extensions-onboarding",
+	"version": "0.0.0",
+	"description": "Experimental onboarding extension.",
+	"private": true,
+	"scripts": {
+		"build": "vite build -c vite.build.config.mjs",
+		"typecheck": "vue-tsc --noEmit",
+		"lint": "eslint --ext .js,.cjs,.ts,.vue resources src"
+	},
+	"author": "The Obby Wiki",
+	"license": "MIT",
+	"packageManager": "pnpm@10.12.1",
+	"devDependencies": {
+		"@vitejs/plugin-vue": "^6.0.5",
+		"eslint": "^8.57.0",
+		"eslint-config-wikimedia": "^0.32.4",
+		"types-mediawiki": "^2.0.0",
+		"typescript": "^5.9.3",
+		"vite": "^8.0.16",
+		"vue": "3.5.13",
+		"vue-tsc": "^3.0.6"
+	}
+}
